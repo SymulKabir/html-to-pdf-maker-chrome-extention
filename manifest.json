@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Element to PDF",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["libs/html2canvas.min.js", "libs/jspdf.umd.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
