@@ -2,19 +2,145 @@
 <html>
 <head>
   <style>
-    body { width: 250px; padding: 10px; font-family: sans-serif; }
-    input { width: 100%; margin-bottom: 10px; }
-    button { width: 100%; cursor: pointer; margin-bottom: 10px; }
-    small { display: block; color: gray; margin-bottom: 10px; }
+    body {
+      width: 250px;
+      padding: 10px;
+      font-family: sans-serif;
+      margin: 0;
+    }
+
+    h4 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    small {
+      display: block;
+      color: gray;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      width: 100%;
+      cursor: pointer;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px;
+      margin-bottom: 10px;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .toolbar-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+      white-space: nowrap;
+    }
+
+    .resolution-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    select {
+      padding: 5px 7px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .quality-info {
+      font-size: 10px;
+      color: #777;
+      margin-top: -5px;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      display: none;
+      font-size: 11px;
+      color: #16a34a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
   </style>
 </head>
+
 <body>
+
   <h4>Download Multi-Page PDF</h4>
-  <small>Enter CSS selectors separated by commas (e.g. .class1, #id2, .class3)</small>
-  <input type="text" id="selector" placeholder=".classname or #idname or div, ...">
+
+  <small>
+    Enter CSS selectors separated by commas
+    (e.g. .class1, #id2, .class3)
+  </small>
+
+  <input
+    type="text"
+    id="selector"
+    placeholder=".classname or #idname or div, ..."
+  >
+
+  <!-- Resolution Toolbar -->
+  <div class="toolbar">
+    <span class="toolbar-label">PDF Resolution</span>
+
+    <div class="resolution-control">
+      <select id="resolution">
+        <option value="1">1x</option>
+        <option value="2">2x</option>
+        <option value="3">3x</option>
+        <option value="4">4x</option>
+        <option value="5">5x</option>
+        <option value="6">6x</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="quality-info" id="qualityInfo">
+    Very High Quality
+  </div>
+
+  <div class="status" id="status">
+    Settings saved
+  </div>
+
   <button id="btn">Download PDF</button>
+
   <script src="libs/html2canvas.min.js"></script>
   <script src="libs/jspdf.umd.min.js"></script>
   <script src="popup.js"></script>
+
 </body>
 </html>
